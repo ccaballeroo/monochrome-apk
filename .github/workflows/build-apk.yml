@@ -29,8 +29,7 @@ jobs:
           if [ -f "settings.gradle.kts" ]; then
             gradle assembleDebug --no-daemon
           else
-            PROJECT_DIR=$(find . -maxdepth 3 -name "settings.gradle.kts" -printf '%h
-' | head -n 1)
+            PROJECT_DIR=$(find . -maxdepth 3 -name "settings.gradle.kts" -printf '%h' | head -n 1)
             if [ -z "$PROJECT_DIR" ]; then
               echo "Error: No se encontró settings.gradle.kts en el repositorio."
               exit 1
